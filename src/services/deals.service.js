@@ -24,6 +24,7 @@ class DealsService {
 
     getFlightDeals(n) {
         return this._deals
+            .slice()
             .sort((a, b) => a.price - b.price)
             .slice(0, n)
             .map(dealsParser(this._airports));

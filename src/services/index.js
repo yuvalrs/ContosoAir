@@ -13,14 +13,47 @@ const _BookService = require('./book.service');
 const _DealsService = require('./deals.service');
 const _FlightsService = require('./flights.service');
 
-const PriceService = () => new _PriceService();
-const NavbarService = () => new _NavbarService();
-const AirportsService = () => new _AirportsService(AirportsRepository());
-const DateService = () => new _DateService(PriceService());
-const BookFormService = () => new _BookFormService(AirportsService());
-const BookService = () => new _BookService(BookRepository(), AirportsService());
-const DealsService = () => new _DealsService(DestinationsRepository(), DealsRepository(), AirportsService());
-const FlightsService = () => new _FlightsService(FlightsRepository(), AirportsService(), PriceService());
+let priceService = null;
+let navbarService = null;
+let airportsService = null;
+let dateService = null;
+let bookFormService = null;
+let bookService = null;
+let dealsService = null;
+let flightsService = null;
+
+const PriceService = () => {
+    if (!priceService) priceService = new _PriceService();
+    return priceService;
+};
+const NavbarService = () => {
+    if (!navbarService) navbarService = new _NavbarService();
+    return navbarService;
+};
+const AirportsService = () => {
+    if (!airportsService) airportsService = new _AirportsService(AirportsRepository());
+    return airportsService;
+};
+const DateService = () => {
+    if (!dateService) dateService = new _DateService(PriceService());
+    return dateService;
+};
+const BookFormService = () => {
+    if (!bookFormService) bookFormService = new _BookFormService(AirportsService());
+    return bookFormService;
+};
+const BookService = () => {
+    if (!bookService) bookService = new _BookService(BookRepository(), AirportsService());
+    return bookService;
+};
+const DealsService = () => {
+    if (!dealsService) dealsService = new _DealsService(DestinationsRepository(), DealsRepository(), AirportsService());
+    return dealsService;
+};
+const FlightsService = () => {
+    if (!flightsService) flightsService = new _FlightsService(FlightsRepository(), AirportsService(), PriceService());
+    return flightsService;
+};
 
 module.exports = {
     PriceService,

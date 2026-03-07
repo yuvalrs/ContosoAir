@@ -6,6 +6,7 @@ const _BookRepository = require('./book.repository');
 const _FlightsRepository = require('./flights.repository');
 
 let bookRepository = null;
+let flightsRepository = null;
 
 const AirportsRepository = () => airportsJSON;
 const DestinationsRepository = () => destinationsJSON;
@@ -21,7 +22,12 @@ const BookRepository = () => {
 
     return bookRepository;
 }
-const FlightsRepository = () => new _FlightsRepository(flightsJSON);
+const FlightsRepository = () => {
+    if (!flightsRepository) {
+        flightsRepository = new _FlightsRepository(flightsJSON);
+    }
+    return flightsRepository;
+};
 
 module.exports = {
     AirportsRepository,
