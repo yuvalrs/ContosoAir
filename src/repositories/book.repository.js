@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 const UserInfoModelSchema = require('./book.repository.model');
 
+const UserInfoModel = mongoose.model('UserInfoModel', UserInfoModelSchema);
+
 class BookFlightsRepository {
     constructor(options) {
         let { cosmosdb_name, cosmosdb_key, cosmosdb_url, database_name } = options;
@@ -11,13 +13,11 @@ class BookFlightsRepository {
         mongoose.Promise = global.Promise;
     }
     async getUserInfo(username) {
-        const UserInfoModel = await mongoose.model('UserInfoModel', UserInfoModelSchema);
         const result = await UserInfoModel.findOne({ user: username }).lean().exec();
         return result || { user: username, booked: null, purchased: [] };
     }
 
     async createOrUpdateUserInfo(userInfo) {
-        const UserInfoModel = await mongoose.model('UserInfoModel', UserInfoModelSchema);
         await UserInfoModel.findOneAndUpdate({ user: userInfo.user }, userInfo, { upsert: true });
     }
 }
